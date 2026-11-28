@@ -10,8 +10,11 @@
 
 /* --------------------------------------------------------------------------
    Fonts (local, copied from the reference site)
-   Rebuilt without TrueType bytecode hinting: the hints shipped with ET Book
-   render distorted glyphs on Windows (macOS ignores them).
+   ET Book rebuilt without TrueType bytecode hinting: the hints shipped with
+   the original render distorted glyphs on Windows (macOS ignores them).
+   CJK text uses a self-hosted subset of Source Han Serif SC, rebuilt by
+   subset_cjk_fonts.py from the site's own character inventory, so Windows
+   no longer falls back to 华文/中易宋体-style system fonts.
    -------------------------------------------------------------------------- */
 @charset "UTF-8";
 
@@ -86,6 +89,64 @@
 }
 
 /* --------------------------------------------------------------------------
+   CJK serif — Source Han Serif SC (a.k.a. Noto Serif SC), subset to the
+   site's character inventory by subset_cjk_fonts.py. Latin stays ET Book;
+   these faces claim only the CJK blocks below via unicode-range, so the
+   browser downloads them only on pages that actually contain Chinese.
+
+   The italic aliases point at the upright outlines: Chinese has no true
+   italics and synthesized oblique looks broken, so inside italic headings
+   the Chinese stays upright while Latin (ET Book) still slants.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Source Han Serif SC";
+  src:
+    url("../fonts/source-han-serif-sc/source-han-serif-sc-regular.woff2")
+      format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+    U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "Source Han Serif SC";
+  src:
+    url("../fonts/source-han-serif-sc/source-han-serif-sc-regular.woff2")
+      format("woff2");
+  font-weight: 400;
+  font-style: italic; /* upright Chinese in italic contexts */
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+    U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "Source Han Serif SC";
+  src:
+    url("../fonts/source-han-serif-sc/source-han-serif-sc-semibold.woff2")
+      format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+    U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "Source Han Serif SC";
+  src:
+    url("../fonts/source-han-serif-sc/source-han-serif-sc-semibold.woff2")
+      format("woff2");
+  font-weight: 600;
+  font-style: italic; /* upright Chinese in italic contexts */
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+    U+FF00-FFEF;
+}
+
+/* --------------------------------------------------------------------------
    Design tokens
    -------------------------------------------------------------------------- */
 :root {
@@ -101,9 +162,9 @@
   --tufte-tint: rgba(160, 0, 0, 0.045);
 
   --tufte-serif:
-    "ET Book", ETBembo, "Songti SC", "STSongti-SC", "Noto Serif CJK SC",
-    "Source Han Serif SC", "SimSun", Palatino, "Palatino Linotype",
-    "Book Antiqua", Georgia, serif;
+    "ET Book", "Source Han Serif SC", ETBembo, "Songti SC", "STSongti-SC",
+    "Noto Serif CJK SC", "Source Han Serif", "SimSun", Palatino,
+    "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --tufte-sans:
     "Gill Sans", "Gill Sans MT", "Lato", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", Calibri, sans-serif;
@@ -257,6 +318,10 @@ body {
   font-family: var(--tufte-serif);
   background-color: var(--tufte-paper);
   color: var(--tufte-ink);
+  /* a hair of tracking helps CJK glyphs breathe; harmless for ET Book */
+  letter-spacing: 0.01em;
+  /* no faux bold/oblique: ET Book and the CJK subset both ship real faces */
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -273,7 +338,9 @@ p,
 ol,
 ul,
 dl {
-  line-height: 1.65;
+  /* 1.75 gives full-width CJK lines the vertical room they need without
+     loosening the Tufte look for Latin-only paragraphs */
+  line-height: 1.75;
 }
 
 li {
@@ -428,6 +495,7 @@ h4 code {
 .bd-article pre,
 .bd-article samp {
   font-family: var(--tufte-mono);
+  letter-spacing: 0;
 }
 
 .bd-article p code,
