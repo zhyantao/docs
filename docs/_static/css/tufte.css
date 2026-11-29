@@ -147,6 +147,54 @@
 }
 
 /* --------------------------------------------------------------------------
+   Code mono — JetBrains Mono (SIL OFL), subset to Latin + symbols used in
+   code (arrows, box drawing, currency). Sits behind the platform-native
+   monos in the stack, so macOS keeps Menlo and Windows keeps Consolas;
+   Windows machines without Consolas get this instead of Courier New.
+   Subset command (fonttools):
+     pyftsubset JetBrainsMono-<face>.ttf
+       --unicodes=U+0000-00FF,U+2000-206F,U+20A0-20CF,U+2190-21FF,U+2500-25FF
+       --layout-features='*' --flavor=woff2
+   CJK glyphs are NOT claimed here — they fall through to Microsoft YaHei /
+   PingFang SC at the end of --tufte-mono.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("../fonts/jetbrains-mono/jetbrains-mono-regular.woff2")
+      format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20A0-20CF, U+2190-21FF,
+    U+2500-25FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("../fonts/jetbrains-mono/jetbrains-mono-italic.woff2")
+      format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20A0-20CF, U+2190-21FF,
+    U+2500-25FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("../fonts/jetbrains-mono/jetbrains-mono-semibold.woff2")
+      format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20A0-20CF, U+2190-21FF,
+    U+2500-25FF;
+}
+
+/* --------------------------------------------------------------------------
    Design tokens
    -------------------------------------------------------------------------- */
 :root {
@@ -168,8 +216,16 @@
   --tufte-sans:
     "Gill Sans", "Gill Sans MT", "Lato", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", Calibri, sans-serif;
+  /* Latin: platform-native monos first (macOS keeps Menlo, Windows keeps
+     Consolas), JetBrains Mono as the bundled fallback so Windows machines
+     without Consolas stop showing Courier New. CJK glyphs fall through to
+     the platform's sans (Microsoft YaHei / PingFang SC) — no mono face
+     anywhere ships CJK, and a sans reads cleaner than the 宋体-style
+     SimSun fallback browsers would otherwise pick on Windows. */
   --tufte-mono:
-    Consolas, "Liberation Mono", Menlo, Courier, "SF Mono", monospace;
+    Consolas, "Cascadia Mono", Menlo, "SF Mono", "JetBrains Mono",
+    "Liberation Mono", "Courier New", Courier, "Microsoft YaHei",
+    "PingFang SC", monospace;
 }
 
 /* --------------------------------------------------------------------------
