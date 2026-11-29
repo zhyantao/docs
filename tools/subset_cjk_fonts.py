@@ -10,7 +10,7 @@ Latin glyphs are deliberately excluded: Latin text renders in ET Book, and the
 @font-face rules in css/tufte.css claim only the CJK Unicode blocks.
 
 Usage:
-    .venv/bin/python subset_cjk_fonts.py \
+    .venv/bin/python tools/subset_cjk_fonts.py \
         --regular /path/to/NotoSerifSC-Regular.otf \
         --semibold /path/to/NotoSerifSC-SemiBold.otf
 
@@ -24,7 +24,7 @@ import re
 import subprocess
 import sys
 
-REPO = pathlib.Path(__file__).resolve().parent
+REPO = pathlib.Path(__file__).resolve().parent.parent
 HTML_DIR = REPO / "build" / "html"
 SRC_DIR = REPO / "docs"
 OUT_DIR = REPO / "docs" / "_static" / "fonts" / "source-han-serif-sc"

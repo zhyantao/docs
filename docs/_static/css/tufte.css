@@ -13,8 +13,8 @@
    ET Book rebuilt without TrueType bytecode hinting: the hints shipped with
    the original render distorted glyphs on Windows (macOS ignores them).
    CJK text uses a self-hosted subset of Source Han Serif SC, rebuilt by
-   subset_cjk_fonts.py from the site's own character inventory, so Windows
-   no longer falls back to 华文/中易宋体-style system fonts.
+   tools/subset_cjk_fonts.py from the site's own character inventory, so
+   Windows no longer falls back to 华文/中易宋体-style system fonts.
    -------------------------------------------------------------------------- */
 @charset "UTF-8";
 
@@ -90,9 +90,10 @@
 
 /* --------------------------------------------------------------------------
    CJK serif — Source Han Serif SC (a.k.a. Noto Serif SC), subset to the
-   site's character inventory by subset_cjk_fonts.py. Latin stays ET Book;
-   these faces claim only the CJK blocks below via unicode-range, so the
-   browser downloads them only on pages that actually contain Chinese.
+   site's character inventory by tools/subset_cjk_fonts.py. Latin stays
+   ET Book; these faces claim only the CJK blocks below via unicode-range,
+   so the browser downloads them only on pages that actually contain
+   Chinese.
 
    The italic aliases point at the upright outlines: Chinese has no true
    italics and synthesized oblique looks broken, so inside italic headings
@@ -148,9 +149,9 @@
 
 /* --------------------------------------------------------------------------
    Code mono — JetBrains Mono (SIL OFL), subset to Latin + symbols used in
-   code (arrows, box drawing, currency). Sits behind the platform-native
-   monos in the stack, so macOS keeps Menlo and Windows keeps Consolas;
-   Windows machines without Consolas get this instead of Courier New.
+   code (arrows, box drawing, currency). Preferred over Consolas on Windows
+   (macOS keeps Menlo first); the platform monos remain as fallbacks for
+   symbols outside the subset.
    Subset command (fonttools):
      pyftsubset JetBrainsMono-<face>.ttf
        --unicodes=U+0000-00FF,U+2000-206F,U+20A0-20CF,U+2190-21FF,U+2500-25FF
@@ -216,14 +217,15 @@
   --tufte-sans:
     "Gill Sans", "Gill Sans MT", "Lato", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", Calibri, sans-serif;
-  /* Latin: platform-native monos first (macOS keeps Menlo, Windows keeps
-     Consolas), JetBrains Mono as the bundled fallback so Windows machines
-     without Consolas stop showing Courier New. CJK glyphs fall through to
-     the platform's sans (Microsoft YaHei / PingFang SC) — no mono face
-     anywhere ships CJK, and a sans reads cleaner than the 宋体-style
-     SimSun fallback browsers would otherwise pick on Windows. */
+  /* Latin: JetBrains Mono (bundled) outranks Consolas so Windows renders
+     code in the same modern face everywhere; Menlo stays first on macOS.
+     The platform monos remain as fallbacks for symbols outside the
+     JetBrains Mono subset. CJK glyphs fall through to the platform's sans
+     (Microsoft YaHei / PingFang SC) — no mono face anywhere ships CJK,
+     and a sans reads cleaner than the 宋体-style SimSun fallback browsers
+     would otherwise pick on Windows. */
   --tufte-mono:
-    Consolas, "Cascadia Mono", Menlo, "SF Mono", "JetBrains Mono",
+    Menlo, "SF Mono", "JetBrains Mono", Consolas, "Cascadia Mono",
     "Liberation Mono", "Courier New", Courier, "Microsoft YaHei",
     "PingFang SC", monospace;
 }
